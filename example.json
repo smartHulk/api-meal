@@ -1,0 +1,51 @@
+{
+  "name": "Potage coco butternut au garam masala",
+  "steps": {
+    "1": "Éplucher et couper le butternut en cubes.",
+    "2": "Éplucher et couper les patates douces en cubes.",
+    "3": "Éplucher et hacher l'ail, le gingembre et l'oignon.",
+    "4": "Dans une casserole, faire revenir l'ail, le gingembre et l'oignon dans l'huile de coco.",
+    "5": "Ajouter le butternut, les patates douces et le garam masala. Faire revenir quelques minutes.",
+    "6": "Ajouter le lait de coco et de l'eau à hauteur. Laisser mijoter jusqu'à ce que les légumes soient tendres.",
+    "7": "Mixer la soupe jusqu'à obtenir une texture lisse.",
+    "8": "Servir chaud, garni de coriandre fraîche."
+  },
+  "ingredients": {
+    "butternut": {
+      "quantity": 200,
+      "unit": "grams"
+    },
+    "corriandre fraiche": {
+      "quantity": 2,
+      "unit": "piece"
+    },
+    "Patates douces": {
+      "quantity": 50,
+      "unit": "grams"
+    },
+    "lait de coco": {
+      "quantity": 50,
+      "unit": "grams"
+    },
+    "garam masala": {
+      "quantity": 0.25,
+      "unit": "tablespoon"
+    },
+    "huile de coco": {
+      "quantity": 5,
+      "unit": "grams"
+    },
+    "gigembre": {
+      "quantity": 1,
+      "unit": "grams"
+    },
+    "gousse d ail": {
+      "quantity": 0.5,
+      "unit": "piece"
+    },
+    "oignons": {
+      "quantity": 20,
+      "unit": "grams"
+    }
+  }
+}

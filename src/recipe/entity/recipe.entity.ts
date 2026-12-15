@@ -1,6 +1,13 @@
-import { Entity, Column, PrimaryColumn } from 'typeorm';
+import { Entity, Column, PrimaryColumn, BeforeInsert } from 'typeorm';
 import { ulid } from 'ulid';
-import { CreateRecipeDto } from '../dto';
+import type { CreateRecipeDto } from '../dto';
+// import type {Unit, IngredientLine, IngredientsByServings} from "@/types";
+
+type Unit = 'grams' | 'kg' | 'ml' | 'l' | 'piece' | 'teaspoon' | 'tablespoon' | 'centimeters' | 'pinch' | 'milliliters' | 'liters' | 'cups' | 'ounces' | 'pounds' | 'slices' | 'cloves' | 'bunch' | 'sticks' | 'cans' | 'packages' | 'bag' | 'quarts' | 'gallons' | 'pints' | 'glass' | 'cube';
+
+type IngredientLine = { quantity: number; unit: Unit };
+
+type IngredientsByServings = Record<string, Record<string, IngredientLine>>;
 
 @Entity()
 export class Recipe {
@@ -14,8 +21,11 @@ export class Recipe {
   @Column({ nullable: true })
   description?: string;
 
-  @Column({type: 'simple-json'})
-  ingredients: Record<string, { quantity: number; unit: 'grams' | 'piece' }>;
+  // @Column({type: 'simple-json'})
+  // ingredients: Record<string, { quantity: number; unit:  "grams" | 'kg' | "ml" | "l" | "piece" | "teaspoon" | "tablespoon" | "centimeters"}>;
+
+  @Column({ type: 'jsonb' })
+  ingredients!: IngredientsByServings;
 
   @Column({type: 'simple-json', nullable: true})
   steps?: Record<string, string>;
@@ -23,26 +33,36 @@ export class Recipe {
   @Column({ type: 'int', nullable: true })
   cookingTime?: number;
 
-  @Column({ type: 'int', nullable: true })
-  servings?: number;
-
   @Column({ type: 'timestamptz' })
   createdAt: Date;
 
   @Column({ type: 'timestamptz', nullable: true })
   updatedAt: Date;
 
-  constructor(props: Recipe) {
-    Object.assign(this, props);
+  @BeforeInsert()
+  setDefaults(): void {
+    if (!this.id) this.id = ulid();
+    if (!this.createdAt) this.createdAt = new Date();
   }
 
   static fromDto(dto: CreateRecipeDto): Recipe {
-    return new Recipe({
-      id: ulid(),
-      ...dto,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    });
+    const recipe = new Recipe();
+    recipe.name = dto.name;
+    recipe.description = dto.description;
+    recipe.ingredients = dto.ingredients;
+    recipe.steps = dto.steps;
+    recipe.cookingTime = dto.cookingTime;
+    return recipe;
   }
+
+getAvailableServings(): number[] {
+  return Object.keys(this.ingredients).map(Number).sort((a, b) => a - b);
+}
+
+getIngredientsFor(servings: number): Record<string, IngredientLine> {
+  const list = this.ingredients[servings];
+  if (!list) throw new Error(`Pas de variante pour ${servings} portions`);
+  return list;
+}
 
 }
