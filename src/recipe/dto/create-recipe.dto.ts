@@ -1,4 +1,5 @@
 import zod from 'zod';
+import { Season } from '../entity/season';
 
 const ingredientSchema = zod.object({
   quantity: zod.number().positive(),
@@ -11,6 +12,8 @@ export const CreateRecipeSchema = zod.object({
     ingredients: zod.record(zod.string(), zod.record(zod.string(), ingredientSchema)).refine((ingredients) => Object.keys(ingredients).length > 0, 'At least one ingredient is required'),
     steps: zod.record(zod.string(), zod.string()).optional(),
     cookingTime: zod.number().int().positive('Cooking time must be a positive integer').optional(),
+    rating: zod.number().int().min(0).max(10, 'Rating must be between 0 and 10').nullable().optional(),
+    season: zod.enum(Season).optional(),
 
 });
 

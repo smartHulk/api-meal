@@ -1,6 +1,7 @@
 import { Entity, Column, PrimaryColumn, BeforeInsert } from 'typeorm';
 import { ulid } from 'ulid';
 import type { CreateRecipeDto, UpdateRecipeDto } from '../dto';
+import { Season } from './season';
 // import type {Unit, IngredientLine, IngredientsByServings} from "@/types";
 
 type Unit = 'grams' | 'kg' | 'ml' | 'l' | 'piece' | 'teaspoon' | 'tablespoon' | 'centimeters' | 'pinch' | 'milliliters' | 'liters' | 'cups' | 'ounces' | 'pounds' | 'slices' | 'cloves' | 'bunch' | 'sticks' | 'cans' | 'packages' | 'bag' | 'quarts' | 'gallons' | 'pints' | 'glass' | 'cube';
@@ -33,6 +34,12 @@ export class Recipe {
   @Column({ type: 'int', nullable: true })
   cookingTime?: number;
 
+  @Column({ type: 'int', nullable: true })
+  rating: number | null;
+
+  @Column({ type: 'varchar', length: 20, default: Season.None })
+  season: Season;
+
   @Column({ type: 'timestamptz' })
   createdAt: Date;
 
@@ -52,6 +59,8 @@ export class Recipe {
     recipe.ingredients = dto.ingredients;
     recipe.steps = dto.steps;
     recipe.cookingTime = dto.cookingTime;
+    recipe.rating = dto.rating ?? null;
+    recipe.season = dto.season ?? Season.None;
     return recipe;
   }
 
@@ -61,6 +70,8 @@ export class Recipe {
     if (dto.ingredients !== undefined) this.ingredients = dto.ingredients;
     if (dto.steps !== undefined) this.steps = dto.steps;
     if (dto.cookingTime !== undefined) this.cookingTime = dto.cookingTime;
+    if (dto.rating !== undefined) this.rating = dto.rating;
+    if (dto.season !== undefined) this.season = dto.season;
     this.updatedAt = new Date();
   }
 
