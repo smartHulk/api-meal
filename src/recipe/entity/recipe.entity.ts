@@ -1,6 +1,6 @@
 import { Entity, Column, PrimaryColumn, BeforeInsert } from 'typeorm';
 import { ulid } from 'ulid';
-import type { CreateRecipeDto } from '../dto';
+import type { CreateRecipeDto, UpdateRecipeDto } from '../dto';
 // import type {Unit, IngredientLine, IngredientsByServings} from "@/types";
 
 type Unit = 'grams' | 'kg' | 'ml' | 'l' | 'piece' | 'teaspoon' | 'tablespoon' | 'centimeters' | 'pinch' | 'milliliters' | 'liters' | 'cups' | 'ounces' | 'pounds' | 'slices' | 'cloves' | 'bunch' | 'sticks' | 'cans' | 'packages' | 'bag' | 'quarts' | 'gallons' | 'pints' | 'glass' | 'cube';
@@ -53,6 +53,15 @@ export class Recipe {
     recipe.steps = dto.steps;
     recipe.cookingTime = dto.cookingTime;
     return recipe;
+  }
+
+  applyUpdate(dto: UpdateRecipeDto): void {
+    if (dto.name !== undefined) this.name = dto.name;
+    if (dto.description !== undefined) this.description = dto.description;
+    if (dto.ingredients !== undefined) this.ingredients = dto.ingredients;
+    if (dto.steps !== undefined) this.steps = dto.steps;
+    if (dto.cookingTime !== undefined) this.cookingTime = dto.cookingTime;
+    this.updatedAt = new Date();
   }
 
 getAvailableServings(): number[] {

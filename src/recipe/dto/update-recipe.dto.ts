@@ -1,18 +1,9 @@
 import zod from 'zod';
+import { CreateRecipeSchema } from './create-recipe.dto';
 
-const ingredientSchema = zod.object({
-  quantity: zod.number().positive(),
-  unit: zod.enum(["grams", "piece"]),
-});
-
-export const UpdateRecipeSchema = zod.object({
-    name: zod.string().optional(),
-    description: zod.string().optional(),
-    ingredients: zod.record(zod.string(), ingredientSchema)
-                .refine((ingredients) => Object.keys(ingredients).length > 0, 'At least one ingredient is required'),
-    steps: zod.record(zod.string(), zod.string()).optional(),
-    cookingTime: zod.number().int().positive('Cooking time must be a positive integer').optional(),
-    servings: zod.number().int().positive('Servings must be a positive integer').optional(),
-});
+export const UpdateRecipeSchema = CreateRecipeSchema.partial().refine(
+  (dto) => Object.keys(dto).length > 0,
+  'At least one field must be provided',
+);
 
 export type UpdateRecipeDto = zod.infer<typeof UpdateRecipeSchema>;
