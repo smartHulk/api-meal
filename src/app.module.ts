@@ -4,20 +4,25 @@ import { AppService } from './app.service';
 import { RecipeModule } from './recipe/recipe.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Recipe } from './recipe/entity';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: [".env.local", ".env"],
+    }),
     RecipeModule,
      TypeOrmModule.forRoot({
       entities: [Recipe],
       type: 'postgres',
-      host: 'db.smart-hulk.docker',
-      port: 5432,
-      username: 'myuser',
-      password: 'mypassword',
-      database: 'meal',
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT),
+      username: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
       autoLoadEntities: true,
-      synchronize: true,
+      synchronize: false,
     }),
   ],
   controllers: [AppController],
