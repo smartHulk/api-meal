@@ -1,4 +1,5 @@
 import { Recipe } from './recipe.entity';
+import { Season } from './season';
 import type { CreateRecipeDto } from '../dto';
 
 describe('Recipe', () => {
@@ -15,6 +16,20 @@ describe('Recipe', () => {
 
     expect(recipe).toBeInstanceOf(Recipe);
     expect(recipe).toMatchObject(dto);
+  });
+
+  it('fromDto defaults rating to null and season to none', () => {
+    const recipe = Recipe.fromDto({ name: 'x', ingredients: dto.ingredients });
+
+    expect(recipe.rating).toBeNull();
+    expect(recipe.season).toBe(Season.None);
+  });
+
+  it('fromDto keeps rating and season when given', () => {
+    const recipe = Recipe.fromDto({ ...dto, rating: 8, season: Season.Winter });
+
+    expect(recipe.rating).toBe(8);
+    expect(recipe.season).toBe(Season.Winter);
   });
 
   it('setDefaults assigns a ULID id and createdAt', () => {

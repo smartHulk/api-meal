@@ -32,6 +32,14 @@ describe('UpdateRecipeUseCase', () => {
     expect(repo.save).toHaveBeenCalledWith(result);
   });
 
+  it('clears the rating when null is sent', async () => {
+    const recipe = makeRecipe();
+    recipe.rating = 6;
+    const repo = makeRepo(recipe);
+    const result = await new UpdateRecipeUseCase(repo as any).update('r1', { rating: null });
+    expect(result.rating).toBeNull();
+  });
+
   it('throws NotFoundException when the recipe does not exist', async () => {
     const repo = makeRepo(null);
     const useCase = new UpdateRecipeUseCase(repo as any);
@@ -44,6 +52,21 @@ describe('UpdateRecipeUseCase', () => {
 describe('UpdateRecipeSchema', () => {
   it('accepts a partial update', () => {
     expect(UpdateRecipeSchema.safeParse({ cookingTime: 10 }).success).toBe(true);
+  });
+
+  it('accepts rating 0..10 or null, rejects out of range', () => {
+    expect(UpdateRecipeSchema.safeParse({ rating: 0 }).success).toBe(true);
+    expect(UpdateRecipeSchema.safeParse({ rating: 10 }).success).toBe(true);
+    expect(UpdateRecipeSchema.safeParse({ rating: null }).success).toBe(true);
+    expect(UpdateRecipeSchema.safeParse({ rating: 11 }).success).toBe(false);
+    expect(UpdateRecipeSchema.safeParse({ rating: 7.5 }).success).toBe(false);
+  });
+
+  it('accepts only known seasons and does not inject a default', () => {
+    expect(UpdateRecipeSchema.safeParse({ season: 'autumn' }).success).toBe(true);
+    expect(UpdateRecipeSchema.safeParse({ season: 'automne' }).success).toBe(false);
+    const r = UpdateRecipeSchema.safeParse({ name: 'x' });
+    expect(r.success && 'season' in r.data).toBe(false);
   });
 
   it('rejects an empty body', () => {
