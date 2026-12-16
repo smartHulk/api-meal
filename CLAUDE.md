@@ -13,12 +13,12 @@ pnpm run build              # nest build -> dist/
 pnpm run lint               # oxlint --type-aware on src/ and test/
 pnpm run format             # prettier on src/ and test/
 pnpm run test               # unit tests (*.spec.ts, anywhere under the repo)
-pnpm run test:e2e           # e2e tests (test/*.e2e-spec.ts, config test/jest-e2e.json)
+pnpm run test:e2e           # e2e tests (test/*.e2e-spec.ts, config test/jest-e2e.config.ts)
 pnpm run test -- src/app.controller.spec.ts   # single test file
 pnpm run test -- -t "name of test"            # single test by name
 ```
 
-Jest is launched through `node --experimental-vm-modules`; use the pnpm scripts rather than calling `jest` directly. Jest reads path aliases from `tsconfig.json` `paths` (none defined yet).
+Jest is launched through `node --experimental-vm-modules`; use the pnpm scripts rather than calling `jest` directly. Path aliases are defined in `tsconfig.json` `paths` (`@common/*`, `@user/*`, `@home/*`, `@meal-plan/*`, `@recipe/*`); Jest reads them from there and `nest build` rewrites them to relative paths. Use an alias for imports across folders and keep `./` for files in the same folder.
 
 Lint rules of note (`.oxlintrc.json`): `no-floating-promises` is an error (await or `void` every promise); `no-explicit-any` is off.
 
@@ -26,14 +26,14 @@ Lint rules of note (`.oxlintrc.json`): `no-floating-promises` is an error (await
 
 - PostgreSQL via TypeORM. Connection settings come from `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, loaded by `@nestjs/config` from `.env.local` then `.env`.
 - `synchronize: false` everywhere: schema changes go through migrations in `src/migrations/`.
-- There are two TypeORM configurations that must be kept in step:
-  - `src/app.module.ts` — runtime connection (`TypeOrmModule.forRoot`, `entities: [Recipe]` plus `autoLoadEntities`).
-  - `src/data-source.ts` — standalone `DataSource` for the TypeORM CLI (migrations glob `src/migrations/*.ts`, explicit entity list). A new entity must be added here for migrations to see it.
-- No npm script wraps the TypeORM CLI; call it directly against `src/data-source.ts`:
+- Two TypeORM configurations: `src/app.module.ts` (runtime) and `src/data-source.ts` (TypeORM CLI, migrations glob `src/migrations/*.ts`). Both take their entity list from `src/entities.ts` and use `SnakeNamingStrategy`: register a new entity in `src/entities.ts` only.
+- **Naming: camelCase in TypeScript, snake_case in SQL.** `src/common/database/snake-naming.strategy.ts` derives every column and join column name from the property (`mealPlanId` → `meal_plan_id`). Don't put `name:` on `@Column`/`@JoinColumn`; tables are named explicitly with the `torii_` prefix (`@Entity('torii_xxx')`).
+- `migration:generate` turns a column rename into DROP + ADD (data loss): write renames by hand with `RENAME COLUMN`, and also `RENAME CONSTRAINT` for PK/FK/UQ/REL names, which TypeORM hashes from table and column names. Finish with the drift check below.
+- Run the TypeORM CLI through `pnpm typeorm`: it loads `ts-node` and `tsconfig-paths`, so the path aliases resolve (calling `typeorm-ts-node-commonjs` directly fails on them):
   ```bash
-  ./node_modules/.bin/typeorm-ts-node-commonjs migration:show -d src/data-source.ts
-  ./node_modules/.bin/typeorm-ts-node-commonjs migration:run -d src/data-source.ts
-  ./node_modules/.bin/typeorm-ts-node-commonjs migration:generate src/migrations/<Name> -d src/data-source.ts --dryrun  # schema drift check
+  pnpm typeorm migration:show -d src/data-source.ts
+  pnpm typeorm migration:run -d src/data-source.ts
+  pnpm typeorm migration:generate src/migrations/<Name> -d src/data-source.ts --dryrun  # schema drift check
   ```
 
 ## Architecture
