@@ -1,5 +1,6 @@
 import { Entity, Column, PrimaryColumn, BeforeInsert } from 'typeorm';
 import { ulid } from 'ulid';
+import { TimestampedEntity } from '@common/entity/timestamped.entity';
 import type { CreateRecipeDto, UpdateRecipeDto } from '@recipe/dto';
 import { Season } from './season';
 // import type {Unit, IngredientLine, IngredientsByServings} from "@/types";
@@ -11,7 +12,7 @@ type IngredientLine = { quantity: number; unit: Unit };
 type IngredientsByServings = Record<string, Record<string, IngredientLine>>;
 
 @Entity('torii_recipe')
-export class Recipe {
+export class Recipe extends TimestampedEntity {
 
   @PrimaryColumn()
   id: string;
@@ -40,16 +41,9 @@ export class Recipe {
   @Column({ type: 'varchar', length: 20, default: Season.None })
   season: Season;
 
-  @Column({ type: 'timestamptz' })
-  createdAt: Date;
-
-  @Column({ type: 'timestamptz', nullable: true })
-  updatedAt: Date;
-
   @BeforeInsert()
-  setDefaults(): void {
+  setId(): void {
     if (!this.id) this.id = ulid();
-    if (!this.createdAt) this.createdAt = new Date();
   }
 
   static fromDto(dto: CreateRecipeDto): Recipe {
@@ -72,7 +66,6 @@ export class Recipe {
     if (dto.cookingTime !== undefined) this.cookingTime = dto.cookingTime;
     if (dto.rating !== undefined) this.rating = dto.rating;
     if (dto.season !== undefined) this.season = dto.season;
-    this.updatedAt = new Date();
   }
 
 getAvailableServings(): number[] {

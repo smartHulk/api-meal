@@ -28,7 +28,6 @@ describe('UpdateRecipeUseCase', () => {
     expect(result.name).toBe('Velouté');
     expect(result.cookingTime).toBe(25);
     expect(result.ingredients).toEqual({ '2': { carotte: { quantity: 200, unit: 'grams' } } });
-    expect(result.updatedAt).toBeInstanceOf(Date);
     expect(repo.save).toHaveBeenCalledWith(result);
   });
 
