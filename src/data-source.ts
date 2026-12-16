@@ -1,6 +1,6 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
-import { Recipe } from "./recipe/entity/recipe.entity";
+import { entities } from "./entities";
 import { ConfigModule } from "@nestjs/config";
 import { resolve } from "path";
 
@@ -15,7 +15,7 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  entities: [Recipe],
+  entities,
   migrations: ["src/migrations/*.ts"],
   synchronize: false,
   logging: false,
