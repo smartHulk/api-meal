@@ -1,7 +1,7 @@
 import { NotFoundException } from '@nestjs/common';
 import { UpdateRecipeUseCase } from './update-recipe.use-case';
-import { Recipe } from '../entity';
-import { UpdateRecipeSchema } from '../dto';
+import { Recipe } from '@recipe/entity';
+import { UpdateRecipeSchema } from '@recipe/dto';
 
 describe('UpdateRecipeUseCase', () => {
   const makeRecipe = () => {

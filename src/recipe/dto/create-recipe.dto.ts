@@ -1,5 +1,5 @@
 import zod from 'zod';
-import { Season } from '../entity/season';
+import { Season } from '@recipe/entity/season';
 
 const ingredientSchema = zod.object({
   quantity: zod.number().positive(),
