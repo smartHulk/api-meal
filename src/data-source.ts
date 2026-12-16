@@ -1,6 +1,7 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { entities } from "./entities";
+import { SnakeNamingStrategy } from "./common/database/snake-naming.strategy";
 import { ConfigModule } from "@nestjs/config";
 import { resolve } from "path";
 
@@ -16,6 +17,7 @@ export const AppDataSource = new DataSource({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   entities,
+  namingStrategy: new SnakeNamingStrategy(),
   migrations: ["src/migrations/*.ts"],
   synchronize: false,
   logging: false,

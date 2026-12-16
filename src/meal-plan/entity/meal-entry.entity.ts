@@ -45,7 +45,7 @@ export class MealPlanEntry extends TimestampedEntity {
   servings!: number;
 
   @ManyToOne(() => MealPlan, (plan) => plan.entries, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'mealPlanId' })
+  @JoinColumn()
   mealPlan!: Relation<MealPlan>;
 
   @BeforeInsert()
