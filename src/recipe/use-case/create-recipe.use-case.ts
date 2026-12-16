@@ -1,6 +1,6 @@
 import { InjectRepository } from '@nestjs/typeorm';
-import { CreateRecipeDto } from '../dto';
-import { Recipe } from '../entity';
+import { CreateRecipeDto } from '@recipe/dto';
+import { Recipe } from '@recipe/entity';
 import { Repository } from 'typeorm';
 
 export class CreateRecipeUseCase { 

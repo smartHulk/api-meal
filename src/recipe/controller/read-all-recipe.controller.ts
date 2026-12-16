@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
-import { ReadAllRecipeUseCase } from '../use-case';
-import { Recipe } from '../entity';
+import { ReadAllRecipeUseCase } from '@recipe/use-case';
+import { Recipe } from '@recipe/entity';
 
 @Controller('recipe')
 export class ReadAllRecipeController {

@@ -18,6 +18,13 @@
     "incremental": true,
     "skipLibCheck": true,
     "strict": true,
-    "strictPropertyInitialization": false
+    "strictPropertyInitialization": false,
+    "paths": {
+      "@common/*": ["./src/common/*"],
+      "@user/*": ["./src/user/*"],
+      "@home/*": ["./src/home/*"],
+      "@meal-plan/*": ["./src/meal-plan/*"],
+      "@recipe/*": ["./src/recipe/*"]
+    }
   }
 }

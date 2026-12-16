@@ -1,6 +1,6 @@
 import { Recipe } from './recipe.entity';
 import { Season } from './season';
-import type { CreateRecipeDto } from '../dto';
+import type { CreateRecipeDto } from '@recipe/dto';
 
 describe('Recipe', () => {
   const dto: CreateRecipeDto = {

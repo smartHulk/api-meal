@@ -1,6 +1,6 @@
 import { Entity, Column, PrimaryColumn, BeforeInsert } from 'typeorm';
 import { ulid } from 'ulid';
-import type { CreateRecipeDto, UpdateRecipeDto } from '../dto';
+import type { CreateRecipeDto, UpdateRecipeDto } from '@recipe/dto';
 import { Season } from './season';
 // import type {Unit, IngredientLine, IngredientsByServings} from "@/types";
 

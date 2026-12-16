@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { UpdateRecipeDto } from '../dto';
-import { Recipe } from '../entity';
+import { UpdateRecipeDto } from '@recipe/dto';
+import { Recipe } from '@recipe/entity';
 
 @Injectable()
 export class UpdateRecipeUseCase {
