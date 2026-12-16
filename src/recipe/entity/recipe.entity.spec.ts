@@ -32,19 +32,31 @@ describe('Recipe', () => {
     expect(recipe.season).toBe(Season.Winter);
   });
 
-  it('setDefaults assigns a ULID id and createdAt', () => {
+  it('setId assigns a ULID id', () => {
     const recipe = Recipe.fromDto(dto);
-    recipe.setDefaults();
+    recipe.setId();
 
     expect(recipe.id).toMatch(/^[0-9A-HJKMNP-TV-Z]{26}$/);
-    expect(recipe.createdAt).toBeInstanceOf(Date);
   });
 
-  it('setDefaults keeps an existing id', () => {
+  it('setId keeps an existing id', () => {
     const recipe = Recipe.fromDto(dto);
     recipe.id = 'existing';
-    recipe.setDefaults();
+    recipe.setId();
 
     expect(recipe.id).toBe('existing');
+  });
+
+  it('inherits the audit dates from TimestampedEntity', () => {
+    const recipe = Recipe.fromDto(dto);
+    recipe.setTimestampsOnInsert();
+
+    expect(recipe.createdAt).toBeInstanceOf(Date);
+    expect(recipe.updatedAt).toEqual(recipe.createdAt);
+
+    const created = recipe.createdAt;
+    recipe.refreshUpdatedAt();
+    expect(recipe.createdAt).toBe(created);
+    expect(recipe.updatedAt).toBeInstanceOf(Date);
   });
 });
