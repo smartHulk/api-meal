@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { RecipeModule } from './recipe/recipe.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { entities } from './entities';
+import { SnakeNamingStrategy } from './common/database/snake-naming.strategy';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
@@ -15,6 +16,7 @@ import { ConfigModule } from '@nestjs/config';
     RecipeModule,
      TypeOrmModule.forRoot({
       entities,
+      namingStrategy: new SnakeNamingStrategy(),
       type: 'postgres',
       host: process.env.DB_HOST,
       port: Number(process.env.DB_PORT),
