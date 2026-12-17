@@ -1,6 +1,16 @@
 import { Module } from '@nestjs/common';
-import { CreateRecipeController, ReadAllRecipeController, UpdateRecipeController } from './controller';
-import { CreateRecipeUseCase, ReadAllRecipeUseCase, UpdateRecipeUseCase } from './use-case';
+import {
+  CreateRecipeController,
+  ReadAllRecipeController,
+  ReadOneRecipeController,
+  UpdateRecipeController,
+} from './controller';
+import {
+  CreateRecipeUseCase,
+  ReadAllRecipeUseCase,
+  ReadOneRecipeUseCase,
+  UpdateRecipeUseCase,
+} from './use-case';
 import { Recipe } from './entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
@@ -8,6 +18,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
   controllers: [
     CreateRecipeController,
     ReadAllRecipeController,
+    ReadOneRecipeController,
     UpdateRecipeController,
   ],
   imports: [TypeOrmModule.forFeature([Recipe])],
@@ -15,6 +26,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
   providers: [
     CreateRecipeUseCase,
     ReadAllRecipeUseCase,
+    ReadOneRecipeUseCase,
     UpdateRecipeUseCase,
   ],
 })
