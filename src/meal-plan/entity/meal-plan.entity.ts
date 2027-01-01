@@ -33,7 +33,7 @@ export class MealPlan extends TimestampedEntity {
   weekStartDay!: number;
 
   @OneToOne(() => Home, (home) => home.mealPlan, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'homeId' })
+  @JoinColumn()
   home!: Relation<Home>;
 
   /**

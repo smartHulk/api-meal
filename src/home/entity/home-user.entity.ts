@@ -29,10 +29,10 @@ export class HomeUser extends TimestampedEntity {
   homeRole!: HomeRole;
 
   @ManyToOne(() => Home, (home) => home.memberships, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'homeId' })
+  @JoinColumn()
   home!: Relation<Home>;
 
   @ManyToOne(() => User, (user) => user.memberships, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'userId' })
+  @JoinColumn()
   user!: Relation<User>;
 }
