@@ -3,7 +3,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { RecipeModule } from './recipe/recipe.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Recipe } from './recipe/entity';
+import { entities } from './entities';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
@@ -14,7 +14,7 @@ import { ConfigModule } from '@nestjs/config';
     }),
     RecipeModule,
      TypeOrmModule.forRoot({
-      entities: [Recipe],
+      entities,
       type: 'postgres',
       host: process.env.DB_HOST,
       port: Number(process.env.DB_PORT),

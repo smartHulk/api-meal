@@ -10,7 +10,7 @@ type IngredientLine = { quantity: number; unit: Unit };
 
 type IngredientsByServings = Record<string, Record<string, IngredientLine>>;
 
-@Entity()
+@Entity('torii_recipe')
 export class Recipe {
 
   @PrimaryColumn()
